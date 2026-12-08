@@ -150,7 +150,7 @@ public class PlayerStats : MonoBehaviour
         return total;
     }
 
-    private float AbsorbElementalDamage(WorldElements element, float damage)
+    private float ShieldAbsorptionDamage(WorldElements element, float damage)
     {
         m_ShieldList.RemoveAll(s => s.IsExpired || s.Amount <= 0);
 
@@ -193,6 +193,11 @@ public class PlayerStats : MonoBehaviour
     public float m_DamageBonusPercent = 0f;
     public float m_ExpBonusPercent = 0f;
     public float m_LifeRegenBonusPercent = 0f;
+
+    // --- Data para absorber drops ---
+    [Header("Radio y fuerza de atracción")]
+    public float m_AtractRangeRadius = 15f;
+    public float m_AtractionStrength = 20F;
 
     // --- Resistencias elementales ---
     // Valores entre -1 y 1. Negativo = debilidad, positivo = resistencia, 1 = inmune.
@@ -323,7 +328,7 @@ public class PlayerStats : MonoBehaviour
 
             //float remainingDmg = AbsorbElementalDamage(ed.Element, initialDmg);
             if (ed.Element == WorldElements.Null) remainingDmg = initialDmg;
-            else remainingDmg = AbsorbElementalDamage(ed.Element, initialDmg * ed.Percentage);
+            else remainingDmg = ShieldAbsorptionDamage(ed.Element, initialDmg * ed.Percentage);
 
             if (remainingDmg > 0)
             {
@@ -578,6 +583,11 @@ public class PlayerStats : MonoBehaviour
 
     }
     public void SetBonusCD(float CD) => m_CD += CD;
+
+    public void SetExtraRange(float extraRange)
+    {
+        m_AtractRangeRadius += extraRange;
+    }
 
     // drops on enemykill
     public enum SpawnableObject

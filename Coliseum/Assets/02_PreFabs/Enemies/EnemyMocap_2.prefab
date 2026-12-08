@@ -175,6 +175,8 @@ MonoBehaviour:
   m_HealthSlider: {fileID: 1452728312636484170}
   DamageText: {fileID: 4542012624017028618, guid: 781d68e251a410140aa1b4c2e36a4eca,
     type: 3}
+  ExpOrbPreFab: {fileID: 6170108900641147852, guid: 6eea89088b79e2b4fb29238330f17666,
+    type: 3}
 --- !u!114 &6879255883371957677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,7 +189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35aff42ae73b7be438f8d4c0d79c564e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Speed: 1
   m_Path:
   - {fileID: 0}
   m_TurretsTargetedBy: []

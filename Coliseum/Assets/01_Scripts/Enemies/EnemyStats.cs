@@ -39,7 +39,7 @@ public class EnemyStats : MonoBehaviour
 
     // --- Valor ---
     [Header("Valor")]
-    public float m_ExpReward;
+    public int m_ExpReward;
     public int m_GoldReward;
 
     // --- Vida ---
@@ -165,7 +165,8 @@ public class EnemyStats : MonoBehaviour
     //public event System.Action<float> OnHealthChanged;
     public static event System.Action<Vector3, PlayerStats, TowerStats> OnAnyEnemyDeath;
 
-    public GameObject DamageText;
+    public GameObject DamageText,
+        ExpOrbPreFab;
         //m_CurrentHealth.OnValueChanged += OnHealthChanged;
         
         // m_HPCurrent = fightingUI.transform.GetChild(3).GetChild(0).GetComponent<TMP_Text>();
@@ -297,7 +298,8 @@ public class EnemyStats : MonoBehaviour
         {
             OnDeath?.Invoke(playerKill, null);
             NotifyAnyDeath(transform.position, playerKill, null);
-            playerKill.ObtainExp(m_ExpReward);
+            //playerKill.ObtainExp(m_ExpReward);
+            SpawnExpOrbs(m_ExpReward);
 
             if (m_EnemyClass == EnemyClasses.Elite || m_EnemyClass == EnemyClasses.RoundBoss)
                 NotifyDeath(m_EnemyClass, playerKill);
@@ -311,9 +313,32 @@ public class EnemyStats : MonoBehaviour
 
         //OnDeath?.Invoke(source);
         //NotifyAnyDeath(transform.position, source);
+        
 
         GameObject.FindWithTag("GameController").gameObject.GetComponent<GameManager>().GetPaid(m_GoldReward);
         Destroy(this.gameObject);
+    }
+
+    private void SpawnExpOrbs(int exp)
+    {
+        int remainingExp = exp,
+            minOrb = 50, maxOrb = 250;
+        float spawnOffset = 0.8f;
+
+        while (remainingExp > 0)
+        {
+            // si queda menos experiencia que el mínimo, asigna lo que queda.
+            // si queda más, un valor aleatorio entre lo mínimo que puede guardar y lo que más pueda guardar,
+            // pero si queda menos del máximo que puede guardar, el límite superior es lo que queda de experiencia
+            int orbExp = remainingExp <= minOrb ? remainingExp : Random.Range(minOrb, Mathf.Min(maxOrb, remainingExp) + 1);
+            remainingExp -= orbExp;
+
+            Vector2 circle = Random.insideUnitCircle * spawnOffset;
+            Vector3 offset = new Vector3(circle.x, 0f, circle.y);
+
+            GameObject orb = Instantiate(ExpOrbPreFab, transform.position + offset, Quaternion.identity);
+            orb.GetComponent<ExperienceOrb>().AssignExp(orbExp);
+        }
     }
 
     private void NotifyAnyDeath(Vector3 position, PlayerStats playerKill = null, TowerStats towerKill = null)
