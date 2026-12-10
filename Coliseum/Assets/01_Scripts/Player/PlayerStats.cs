@@ -254,7 +254,7 @@ public class PlayerStats : MonoBehaviour
         }
 
         m_Anim = transform.GetChild(0).GetChild(0).GetComponent<Animator>();
-        m_LevelUpVFX = transform.GetChild(0).GetChild(0).GetComponent<VisualEffect>();
+        m_LevelUpVFX = transform.GetChild(0).GetChild(0).GetComponentInChildren<VisualEffect>();
 
         // m_Level = 0;
         m_MaxHealth = m_LevelsArray[m_Level].m_MaxHealth;

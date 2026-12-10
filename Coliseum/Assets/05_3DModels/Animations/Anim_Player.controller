@@ -47,7 +47,7 @@ AnimatorStateMachine:
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: -160, y: 260, z: 0}
+  m_AnyStatePosition: {x: -160, y: 270, z: 0}
   m_EntryPosition: {x: 40, y: 150, z: 0}
   m_ExitPosition: {x: 640, y: 270, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
@@ -240,8 +240,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: ad6aa97934c37c34c8a21311e3e9bb7c,
-    type: 3}
+  m_Motion: {fileID: 7400000, guid: bf2e9d123b3759d4e9eaad2d23d27df8, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
