@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -222,6 +223,11 @@ public class PlayerStats : MonoBehaviour
     public float m_Magic;
     private float m_WrathStatBonus;
 
+    [Header("Sobrantes")]
+    public Animator m_Anim;
+    public VisualEffect m_LevelUpVFX;
+    public GameObject m_DamageText, m_StateText;
+
     // --- Getters y eventos ---
     public float GetWrathStatBonus() => m_WrathStatBonus;
 
@@ -229,7 +235,6 @@ public class PlayerStats : MonoBehaviour
     public event System.Action<float> OnDamageTaken;
 
     private PlayerController PC;
-    public GameObject m_DamageText, m_StateText;
 
     private void Awake()
     {
@@ -247,6 +252,9 @@ public class PlayerStats : MonoBehaviour
             PC.AbilityEUsed += AbilityE;
             PC.UltimateUsed += Ultimate;
         }
+
+        m_Anim = transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+        m_LevelUpVFX = transform.GetChild(0).GetChild(0).GetComponent<VisualEffect>();
 
         // m_Level = 0;
         m_MaxHealth = m_LevelsArray[m_Level].m_MaxHealth;
@@ -419,6 +427,9 @@ public class PlayerStats : MonoBehaviour
         if (m_CurrentExp >= m_LevelsArray[m_Level].m_ExpToAdvance
             && m_Level + 1 < m_LevelsArray.Count)
         {
+            m_Anim.SetTrigger("LevelUp");
+            m_LevelUpVFX.Play();
+
             float previousMax = m_LevelsArray[m_Level].m_MaxHealth;
             m_Level++;
             float newMax = m_LevelsArray[m_Level].m_MaxHealth;
